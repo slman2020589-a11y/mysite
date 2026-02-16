@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday! 🐰</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+
+    <!-- Floating Edit Button -->
+    <button id="edit-toggle" class="edit-btn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+        Customize
+    </button>
+
+    <!-- Edit Panel (Hidden by default) -->
+    <div id="edit-panel" class="edit-panel hidden">
+        <h3>Customize Gift 🐰</h3>
+        
+        <div class="input-group">
+            <label>Birthday Name:</label>
+            <input type="text" id="input-name" placeholder="Her Name">
+        </div>
+
+        <div class="input-group">
+            <label>Welcome Image:</label>
+            <input type="file" id="input-welcome-img" accept="image/*">
+        </div>
+
+        <div class="input-group">
+            <label>Message:</label>
+            <textarea id="input-message" placeholder="Write a sweet message..."></textarea>
+        </div>
+
+        <div class="input-group">
+            <label>YouTube/Spotify Link:</label>
+            <input type="text" id="input-music" placeholder="Paste link here...">
+        </div>
+
+        <div class="input-group">
+            <label>Gallery Images (6):</label>
+            <div class="file-grid">
+                <input type="file" class="gallery-input" data-index="0" accept="image/*">
+                <input type="file" class="gallery-input" data-index="1" accept="image/*">
+                <input type="file" class="gallery-input" data-index="2" accept="image/*">
+                <input type="file" class="gallery-input" data-index="3" accept="image/*">
+                <input type="file" class="gallery-input" data-index="4" accept="image/*">
+                <input type="file" class="gallery-input" data-index="5" accept="image/*">
+            </div>
+        </div>
+
+        <button id="save-btn" class="btn-primary full-width">Save & Preview</button>
+    </div>
+
+    <!-- Main Content -->
+    <main id="app">
+        
+        <!-- Step 1: Welcome -->
+        <section id="step-1" class="step active">
+            <div class="floating-hearts" id="hearts-container"></div>
+            
+            <div class="content-wrapper">
+                <div class="image-frame circle">
+                    <img id="welcome-img" src="https://public.youware.com/users-website-assets/prod/8c7fb698-a15c-4451-9b62-a11e43ec970b/d270ead101464aa28731c6417aa9f85e.jpg" alt="Welcome Bunny">
+                </div>
+                
+                <h1>Happy Birthday <br> <span id="display-name" class="highlight">Sweetheart</span> 🐰🩷</h1>
+                <p class="subtitle">A special surprise awaits you...</p>
+                
+                <button class="btn-primary next-btn" onclick="nextStep(2)">Next ➜</button>
+            </div>
+        </section>
+
+        <!-- Step 2: Message -->
+        <section id="step-2" class="step">
+            <div class="sparkles" id="sparkles-container"></div>
+            
+            <div class="glass-card">
+                <div class="icon-heart">🩷</div>
+                <h2>To My Favorite Person</h2>
+                <p id="display-message" class="message-text">
+                    You bring so much light, joy, and fluffiness into the world! 🐰
+                    May your day be filled with sweet treats, warm hugs, and everything you love.
+                </p>
+                <button class="btn-primary next-btn" onclick="nextStep(3)">Next ➜</button>
+            </div>
+        </section>
+
+        <!-- Step 3: Gallery -->
+        <section id="step-3" class="step">
+            <h2>Our Sweet Memories 🩵</h2>
+            
+            <div class="gallery-grid" id="gallery-grid">
+                <!-- Images injected via JS -->
+            </div>
+
+            <button class="btn-primary next-btn" onclick="nextStep(4)">Next ➜</button>
+        </section>
+
+        <!-- Step 4: Surprise -->
+        <section id="step-4" class="step">
+            <div id="question-view">
+                <div class="sparkle-icon">✨</div>
+                <h2>Are you ready for your <br> <span class="highlight">Slomy's surprise?</span> 🐰</h2>
+                
+                <div class="buttons-row">
+                    <button class="btn-yes" onclick="handleYes()">Yes 🩷</button>
+                    <button class="btn-no" onclick="handleNo()">No 🙈</button>
+                </div>
+                <div id="no-message" class="hidden">Please say yes… your Slomy worked hard for this 🥺🐰</div>
+            </div>
+
+            <div id="surprise-view" class="hidden">
+                <div class="music-icon-float">🎶</div>
+                <h1>Happy Birthday!</h1>
+                <p>Playing a special song just for you...</p>
+               
+<div class="music-player">
+   <div class="video-container">
+    <video width="560" height="315" controls>
+        <source src="video5807783562245578487.mp4" type="video/mp4">
+    </video>
+</div>
+
+                <div class="bouncing-hearts">
+                    <span>❤️</span><span>🩷</span><span>💜</span>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
